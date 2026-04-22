@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Simulador Sistema del Agua PRO MAX</title>
+
+<style>
+body{
+    font-family: Arial;
+    background: #e3f2fd;
+    text-align: center;
+}
+.container{
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    width: 80%;
+    margin: auto;
+    box-shadow: 0 0 10px gray;
+}
+.slider{
+    width: 80%;
+}
+.bar{
+    height: 30px;
+    background: lightgray;
+    border-radius: 10px;
+    margin: 10px;
+    overflow: hidden;
+}
+.fill{
+    height: 100%;
+    width: 50%;
+    background: blue;
+    color: white;
+    line-height: 30px;
+}
+button{
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #2196f3;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🌍 Simulador PRO MAX: Sistema del Agua</h2>
+
+<p>Modifica las variables del sistema:</p>
+
+<p>Contaminación</p>
+<input type="range" min="0" max="100" value="20" id="cont" class="slider" oninput="calc()">
+
+<p>Consumo humano</p>
+<input type="range" min="0" max="100" value="50" id="cons" class="slider" oninput="calc()">
+
+<p>Protección ambiental</p>
+<input type="range" min="0" max="100" value="50" id="prot" class="slider" oninput="calc()">
+
+<h3>Calidad del agua</h3>
+<div class="bar">
+    <div id="barra" class="fill">50%</div>
+</div>
+
+<h3 id="estado"></h3>
+<p id="exp"></p>
+
+<button onclick="reset()">Reiniciar</button>
+
+</div>
+
+<script>
+
+function calc(){
+    let c = parseInt(document.getElementById("cont").value);
+    let cons = parseInt(document.getElementById("cons").value);
+    let prot = parseInt(document.getElementById("prot").value);
+
+    let calidad = 100 - c - (cons*0.4) + (prot*0.5);
+
+    if(calidad > 100) calidad = 100;
+    if(calidad < 0) calidad = 0;
+
+    document.getElementById("barra").style.width = calidad + "%";
+    document.getElementById("barra").innerHTML = Math.round(calidad) + "%";
+
+    let estado = "";
+    let exp = "";
+
+    if(calidad > 70){
+        estado = "💧 Sistema saludable";
+        exp = "El sistema está en equilibrio.";
+    } else if(calidad > 40){
+        estado = "⚠️ Sistema en riesgo";
+        exp = "Cambios en variables están afectando el sistema.";
+    } else {
+        estado = "🚫 Sistema colapsando";
+        exp = "El sistema pierde estabilidad.";
+    }
+
+    document.getElementById("estado").innerHTML = estado;
+    document.getElementById("exp").innerHTML = exp;
+}
+
+function reset(){
+    document.getElementById("cont").value = 20;
+    document.getElementById("cons").value = 50;
+    document.getElementById("prot").value = 50;
+    calc();
+}
+
+calc();
+
+</script>
+
+</body>
+</html>
